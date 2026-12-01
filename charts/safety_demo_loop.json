@@ -1,0 +1,74 @@
+{
+  "total_steps": 6,
+  "total_time_ms": 5,
+  "stop_reason": "loop",
+  "query": "ДЕМО loop: LLM 3 рази поспіль кличе calculate('2 + 2') з тими самими аргументами. Очікуємо stop_reason=loop на 3-й ітерації.",
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node_name": "agent",
+      "input": "LLM call #1",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:35.761110+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 2,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"2 + 2\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"2 + 2\", \"result\": 4, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:35.761656+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 3,
+      "node_name": "agent",
+      "input": "LLM call #2",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:35.761869+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 4,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"2 + 2\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"2 + 2\", \"result\": 4, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:35.762211+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 5,
+      "node_name": "agent",
+      "input": "LLM call",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:35.762404+00:00",
+      "duration_ms": 0,
+      "stop_reason": "loop"
+    },
+    {
+      "step_number": 6,
+      "node_name": "formatter",
+      "input": "STOP-формат (StopReason.LOOP) без LLM-виклику",
+      "output": "{\"answer\": \"[Часткова відповідь - зупинено: loop (зупинка вже зафіксована)]\", \"confidence\": 0.3, \"sources\": [\"calculator\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T12:18:35.762628+00:00",
+      "duration_ms": 0,
+      "stop_reason": "loop"
+    }
+  ]
+}

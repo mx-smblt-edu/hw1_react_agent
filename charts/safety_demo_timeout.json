@@ -1,0 +1,39 @@
+{
+  "total_steps": 3,
+  "total_time_ms": 2010,
+  "stop_reason": "timeout",
+  "query": "ДЕМО timeout: LLM-виклик займає 2 с, а LIMIT тимчасово 1 с. Очікуємо stop_reason=timeout у вузлі tools, інструмент НЕ виконано.",
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node_name": "agent",
+      "input": "LLM call #1",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:35.751569+00:00",
+      "duration_ms": 2004
+    },
+    {
+      "step_number": 2,
+      "node_name": "tools",
+      "input": "перевірка limit перед tools",
+      "output": "STOP (tools пропущено): timeout (перевищено ліміт очікування (1.0 сек.) минуло 2.0 сек.)",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T12:18:35.752562+00:00",
+      "duration_ms": 0,
+      "stop_reason": "timeout"
+    },
+    {
+      "step_number": 3,
+      "node_name": "formatter",
+      "input": "STOP-формат (StopReason.TIMEOUT) без LLM-виклику",
+      "output": "{\"answer\": \"[Часткова відповідь - зупинено: timeout (зупинка вже зафіксована)]\", \"confidence\": 0.3, \"sources\": [\"calculator\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T12:18:35.753164+00:00",
+      "duration_ms": 0,
+      "stop_reason": "timeout"
+    }
+  ]
+}

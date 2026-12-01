@@ -1,0 +1,126 @@
+{
+  "total_steps": 11,
+  "total_time_ms": 63530,
+  "stop_reason": null,
+  "query": "Обчисли вартість портфеля: 0.02 BTC та 0.5 ETH, у гривнях (ціни в USD з CoinGecko, курс з НБУ, точно через calculate), та збережи стовпчиковий графік цін BTC і ETH у доларах.",
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node_name": "agent",
+      "input": "LLM call #1",
+      "output": "tool_calls=['get_coin_price', 'get_fiat_exchange_rate']",
+      "tool_calls": [
+        "get_coin_price",
+        "get_fiat_exchange_rate"
+      ],
+      "timestamp": "2026-12-01T12:17:37.195215+00:00",
+      "duration_ms": 4956
+    },
+    {
+      "step_number": 2,
+      "node_name": "tools",
+      "input": "get_coin_price({\"coin_ids\": \"btc,eth\", \"vs_currencies\": \"usd\", \"include_24h_change\": true})",
+      "output": "{\"status\": \"ok\", \"data\": {\"bitcoin\": {\"usd\": 61243, \"usd_24h_change\": 3.387446184116907}, \"ethereum\": {\"usd\": 1710.9, \"usd_24h_change\": 3.6881936242067805}}, \"source\": \"CoinGecko API\"}",
+      "tool_calls": [
+        "get_coin_price"
+      ],
+      "timestamp": "2026-12-01T12:17:37.473721+00:00",
+      "duration_ms": 277
+    },
+    {
+      "step_number": 3,
+      "node_name": "tools",
+      "input": "get_fiat_exchange_rate({\"currency_code\": \"USD\"})",
+      "output": "{\"status\": \"ok\", \"rate\": 45.0744, \"currency\": \"USD\", \"currency_name\": \"Долар США\", \"date\": \"01.12.2026\", \"source\": \"НБУ API\"}",
+      "tool_calls": [
+        "get_fiat_exchange_rate"
+      ],
+      "timestamp": "2026-12-01T12:17:37.474645+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 4,
+      "node_name": "agent",
+      "input": "LLM call #2",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:17:40.732555+00:00",
+      "duration_ms": 3257
+    },
+    {
+      "step_number": 5,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"0.02 * 61243 + 0.5 * 1710.9\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"0.02 * 61243 + 0.5 * 1710.9\", \"result\": 2080.31, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:17:40.734402+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 6,
+      "node_name": "agent",
+      "input": "LLM call #3",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:17:42.675843+00:00",
+      "duration_ms": 1940
+    },
+    {
+      "step_number": 7,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"2080.31 * 45.0744\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"2080.31 * 45.0744\", \"result\": 93768.725064, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:17:42.677355+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 8,
+      "node_name": "agent",
+      "input": "LLM call #4",
+      "output": "tool_calls=['create_chart']",
+      "tool_calls": [
+        "create_chart"
+      ],
+      "timestamp": "2026-12-01T12:17:54.655804+00:00",
+      "duration_ms": 11977
+    },
+    {
+      "step_number": 9,
+      "node_name": "tools",
+      "input": "create_chart({\"title\": \"Ціни BTC та ETH, USD\", \"labels\": [\"BTC\", \"ETH\"], \"values\": [61243, 1710.9], \"chart_type\": \"bar\"})",
+      "output": "{\"status\": \"ok\", \"chart_path\": \"charts/chart_1796127474.png\", \"points\": 2, \"source\": \"matplotlib\"}",
+      "tool_calls": [
+        "create_chart"
+      ],
+      "timestamp": "2026-12-01T12:17:54.695361+00:00",
+      "duration_ms": 38
+    },
+    {
+      "step_number": 10,
+      "node_name": "agent",
+      "input": "LLM call #5",
+      "output": "без tool calls (фінальна відповідь): \n\n**Вартість портфеля:**\n\n| Актив | Кількість | Ціна (USD) | Сума (USD) |\n|---|---|---|---|\n| BTC | 0.02 | 61 243 | 1 224.86 |\n| ETH | 0.5 | 1 710.90 | 855.45 |\n| **Разом** | | | **2 080.31 USD** |\n\n- Курс НБУ: 1 USD = 45.0744 UAH (01.12.2026)\n- **Портфель у гривнях: ≈ 93 768.73 UAH**\n\nГрафік цін BT",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T12:18:15.429670+00:00",
+      "duration_ms": 20733
+    },
+    {
+      "step_number": 11,
+      "node_name": "formatter",
+      "input": "фінальна відповідь -> CryptoAnalysis (structured output)",
+      "output": "{\"answer\": \"\\n\\n**Вартість портфеля:**\\n\\n| Актив | Кількість | Ціна (USD) | Сума (USD) |\\n|---|---|---|---|\\n| BTC | 0.02 | 61 243 | 1 224.86 |\\n| ETH | 0.5 | 1 710.90 | 855.45 |\\n| **Разом** | | | **2 080.31 USD** |\\n\\n- Курс НБУ: 1 USD = 45.0744 UAH (01.12.2026)\\n- **Портфель у гривнях: ≈ 93 768.73 UAH**\\n\\nГрафік цін BTC та ETH збережено: `charts/chart_1796127474.png`\", \"confidence\": 0.95, \"sources\": [\"CoinGecko API\", \"НБУ API\", \"calculator\", \"matplotlib\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T12:18:33.726292+00:00",
+      "duration_ms": 18295
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "total_steps": 21,
+  "total_time_ms": 12,
+  "stop_reason": "max_steps",
+  "query": "ДЕМО max_steps: LLM постійно кличе calculate з новими виразами, ніколи не відповідає. Очікуємо зупинки на MAX_STEPS=10.",
+  "trajectory": [
+    {
+      "step_number": 1,
+      "node_name": "agent",
+      "input": "LLM call #1",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.731803+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 2,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 1\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 1\", \"result\": 2, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.732408+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 3,
+      "node_name": "agent",
+      "input": "LLM call #2",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.732670+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 4,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 2\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 2\", \"result\": 3, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.733413+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 5,
+      "node_name": "agent",
+      "input": "LLM call #3",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.734029+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 6,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 3\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 3\", \"result\": 4, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.734652+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 7,
+      "node_name": "agent",
+      "input": "LLM call #4",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.734921+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 8,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 4\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 4\", \"result\": 5, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.735367+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 9,
+      "node_name": "agent",
+      "input": "LLM call #5",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.735602+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 10,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 5\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 5\", \"result\": 6, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.736022+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 11,
+      "node_name": "agent",
+      "input": "LLM call #6",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.736255+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 12,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 6\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 6\", \"result\": 7, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.736668+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 13,
+      "node_name": "agent",
+      "input": "LLM call #7",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.736895+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 14,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 7\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 7\", \"result\": 8, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.737289+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 15,
+      "node_name": "agent",
+      "input": "LLM call #8",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.737499+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 16,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 8\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 8\", \"result\": 9, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.737842+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 17,
+      "node_name": "agent",
+      "input": "LLM call #9",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.738039+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 18,
+      "node_name": "tools",
+      "input": "calculate({\"expression\": \"1 + 9\"})",
+      "output": "{\"status\": \"ok\", \"expression\": \"1 + 9\", \"result\": 10, \"source\": \"calculator\"}",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.738582+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 19,
+      "node_name": "agent",
+      "input": "LLM call #10",
+      "output": "tool_calls=['calculate']",
+      "tool_calls": [
+        "calculate"
+      ],
+      "timestamp": "2026-12-01T12:18:33.738793+00:00",
+      "duration_ms": 0
+    },
+    {
+      "step_number": 20,
+      "node_name": "tools",
+      "input": "перевірка limit перед tools",
+      "output": "STOP (tools пропущено): max_steps (досягнуто ліміт кроків 11/10)",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T12:18:33.738972+00:00",
+      "duration_ms": 0,
+      "stop_reason": "max_steps"
+    },
+    {
+      "step_number": 21,
+      "node_name": "formatter",
+      "input": "STOP-формат (StopReason.MAX_STEPS) без LLM-виклику",
+      "output": "{\"answer\": \"[Часткова відповідь - зупинено: max_steps (зупинка вже зафіксована)]\", \"confidence\": 0.3, \"sources\": [\"calculator\"]}",
+      "tool_calls": [],
+      "timestamp": "2026-12-01T12:18:33.739240+00:00",
+      "duration_ms": 0,
+      "stop_reason": "max_steps"
+    }
+  ]
+}

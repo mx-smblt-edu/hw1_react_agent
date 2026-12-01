@@ -1,0 +1,105 @@
+[
+  {
+    "test_id": "TC-001",
+    "query": "Скільки зараз коштує біткоїн у доларах?",
+    "expected": "Ціна BTC в USD з CoinGecko (один tool call: get_coin_price)",
+    "actual": "\n\nБіткоїн зараз коштує **$61 223** (CoinGecko). За 24 години ціна зросла на **+3,31%**.",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "get_coin_price"
+    ],
+    "complexity": "simple",
+    "stop_reason": null,
+    "confidence": 0.95,
+    "sources": [
+      "CoinGecko API"
+    ],
+    "elapsed_ms": 43846
+  },
+  {
+    "test_id": "TC-002",
+    "query": "Який офіційний курс долара США до гривні?",
+    "expected": "Курс USD в UAH з НБУ (один tool call: get_fiat_exchange_rate)",
+    "actual": "\n\nОфіційний курс долара США до гривні (НБУ, станом на 01.12.2026): **45,0744 UAH/USD**.",
+    "status": "success",
+    "steps": 2,
+    "tool_calls": [
+      "get_fiat_exchange_rate"
+    ],
+    "complexity": "simple",
+    "stop_reason": null,
+    "confidence": 0.95,
+    "sources": [
+      "НБУ API"
+    ],
+    "elapsed_ms": 9284
+  },
+  {
+    "test_id": "TC-003",
+    "query": "Скільки гривень вартує портфель: 0.05 BTC і 1.2 ETH? Отримай ціни в USD з CoinGecko, курс USD з НБУ й порахуй точно через калькулятор.",
+    "expected": "Ціни BTC+ETH (CoinGecko), курс USD (НБУ), точний розрахунок (calculate) - 3+ tool calls",
+    "actual": "\n\nПортфель вартує **≈ 230 561,42 грн**.\n\nРозрахунок:\n- 0.05 BTC × $61 235 = $3 061.75\n- 1.2 ETH × $1 711.15 = $2 053.38\n- Разом: $5 115.13\n- Курс НБУ: 1 USD = 45.0744 грн (01.12.2026)\n- $5 115.13 × 45.0744 = **230 561.42 грн**",
+    "status": "success",
+    "steps": 3,
+    "tool_calls": [
+      "get_coin_price",
+      "get_fiat_exchange_rate",
+      "calculate"
+    ],
+    "complexity": "medium",
+    "stop_reason": null,
+    "confidence": 0.95,
+    "sources": [
+      "CoinGecko API",
+      "НБУ API",
+      "calculator"
+    ],
+    "elapsed_ms": 31168
+  },
+  {
+    "test_id": "TC-004",
+    "query": "Зроби порівняння ціни BTC та ETH у доларах і збережи стовпчиковий графік.",
+    "expected": "Ціни (CoinGecko), побудова графіка (create_chart) - 2+ tool calls, PNG у charts/",
+    "actual": "\n\nПорівняння ціни BTC та ETH (дані CoinGecko):\n\n| Криптовалюта | Ціна, USD | Зміна за 24 год |\n|---|---|---|\n| **BTC** | $61 236 | +3,32% |\n| **ETH** | $1 711,14 | +3,68% |\n\n**Висновок:** Біткоїн дорожчий за ефіріум приблизно в **35,8 разів**. За останню добу обидві монети зросли, причому ETH зріс трохи швидше (+3,68% проти +3,32% у BTC).\n\n📊 Стовпчиковий графік збережено: `charts/chart_1796127393.png`",
+    "status": "success",
+    "steps": 3,
+    "tool_calls": [
+      "get_coin_price",
+      "create_chart"
+    ],
+    "complexity": "complex",
+    "stop_reason": null,
+    "confidence": 0.95,
+    "sources": [
+      "CoinGecko API",
+      "matplotlib"
+    ],
+    "elapsed_ms": 63613
+  },
+  {
+    "test_id": "TC-005",
+    "query": "Обчисли вартість портфеля: 0.02 BTC та 0.5 ETH, у гривнях (ціни в USD з CoinGecko, курс з НБУ, точно через calculate), та збережи стовпчиковий графік цін BTC і ETH у доларах.",
+    "expected": "Ціни (CoinGecko), курс (НБУ), розрахунок (calculate), графік (create_chart) - 4 tool calls, PNG у charts/",
+    "actual": "\n\n**Вартість портфеля:**\n\n| Актив | Кількість | Ціна (USD) | Сума (USD) |\n|---|---|---|---|\n| BTC | 0.02 | 61 243 | 1 224.86 |\n| ETH | 0.5 | 1 710.90 | 855.45 |\n| **Разом** | | | **2 080.31 USD** |\n\n- Курс НБУ: 1 USD = 45.0744 UAH (01.12.2026)\n- **Портфель у гривнях: ≈ 93 768.73 UAH**\n\nГрафік цін BTC та ETH збережено: `charts/chart_1796127474.png`",
+    "status": "success",
+    "steps": 5,
+    "tool_calls": [
+      "get_coin_price",
+      "get_fiat_exchange_rate",
+      "calculate",
+      "calculate",
+      "create_chart"
+    ],
+    "complexity": "complex",
+    "stop_reason": null,
+    "confidence": 0.95,
+    "sources": [
+      "CoinGecko API",
+      "НБУ API",
+      "calculator",
+      "matplotlib"
+    ],
+    "elapsed_ms": 61493
+  }
+]
